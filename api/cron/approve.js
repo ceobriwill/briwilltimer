@@ -6,14 +6,7 @@ export default async function handler(req, res) {
   // Only Vercel's scheduler (or someone with the secret) may run this
   const secret = process.env.CRON_SECRET;
   if (!secret || req.headers.authorization !== `Bearer ${secret}`) {
-    return res.status(401).json({
-      message: "Unauthorized",
-      debug: {
-        secretSet: Boolean(secret),
-        secretLength: secret ? secret.length : 0,
-        headerLength: (req.headers.authorization || "").length,
-      },
-    });
+    return res.status(401).json({ message: "Unauthorized" });
   }
 
   if (!process.env.DATABASE_URL) {

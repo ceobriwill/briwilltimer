@@ -2,9 +2,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "crons": [
-    {
-      "path": "/api/daily-increment",
-      "schedule": "0 0 * * *"
-    }
+    { "path": "/api/daily-increment", "schedule": "0 0 * * *" },
+    { "path": "/api/cron/approve", "schedule": "0 3 * * *" }
   ]
 }

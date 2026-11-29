@@ -674,10 +674,19 @@
           h("strong", "", formatSaturday(d.nextPayoutDate)),
         );
 
+        const legend = h(
+          "p",
+          "fine",
+          `Pending: your friend still needs to confirm. Confirmed: in review for ${rules.holdDays} days. Approved: counts toward your ${rules.minToUnlock}.`,
+        );
+        legend.style.margin = "-8px 0 20px";
+        legend.style.textAlign = "left";
+
         dash.append(
           linkPanel,
           progress,
           stats,
+          legend,
           h("h3", "section-title", "Recent referrals"),
           list,
           poolPanel,

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Find my link – Briwill</title>
+    <link rel="stylesheet" href="styles/index.css" />
+    <link rel="icon" type="image/png" href="/image/briwilllogo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700&display=swap"
+    />
+    <style>
+      .find-card {
+        max-width: 520px;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 18px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #64748b;
+      }
+      .find-eyebrow {
+        margin: 0 0 4px;
+        text-align: center;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        color: #a16207;
+      }
+      .find-title {
+        text-align: center;
+        font-size: clamp(24px, 6.4vw, 30px);
+      }
+      .find-sub {
+        margin: 0 0 24px;
+        text-align: center;
+        font-size: 15px;
+      }
+      #done[hidden],
+      #findForm[hidden] {
+        display: none;
+      }
+      #done {
+        padding: 12px 0 4px;
+        text-align: center;
+      }
+      .done-icon {
+        display: grid;
+        place-items: center;
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 16px;
+        border-radius: 50%;
+        background: #dcfce7;
+        color: #166534;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1 class="briwilllogo">Briwill</h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="form-section">
+        <div class="container">
+          <div class="form-wrapper find-card">
+            <a href="/" class="back-link">← Back</a>
+            <p class="find-eyebrow">WELCOME BACK</p>
+            <h2 class="find-title">Find my link</h2>
+            <p class="find-sub">
+              Enter the email or WhatsApp number you used to join.
+            </p>
+
+            <form id="findForm" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="contact"
+                  >Email or WhatsApp number</label
+                >
+                <input
+                  id="contact"
+                  name="contact"
+                  type="text"
+                  class="form-input"
+                  placeholder="you@example.com or 08012345678"
+                  autocomplete="username"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  required
+                />
+                <p id="findError" class="field-error" hidden></p>
+              </div>
+              <button type="submit" class="btn-submit">Send my link</button>
+            </form>
+
+            <div id="done" hidden>
+              <div class="done-icon">
+                <svg
+                  width="26"
+                  height="26"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"
+                  />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+              </div>
+              <h2>Check your messages</h2>
+              <p style="margin: 8px 0 20px">
+                If you’re on the waitlist, we’ve sent your link to your
+                registered email. It can take a minute, and it may land in your
+                spam folder.
+              </p>
+              <a href="/" class="invite-toggle">Back to the waitlist</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h4>BRIWILL LTD</h4>
+            <p style="margin-bottom: 2px">Connecting Buyers to Possibilities</p>
+            <p>Building trust in e-commerce</p>
+          </div>
+
+          <div>
+            <p class="footer-label" id="contact">CONTACT</p>
+            <div class="footer-links">
+              <a href="mailto:hello@briwill.co">Hello@briwill.co</a>
+              <div>
+                <div class="socials">
+                  <a
+                    href="https://www.facebook.com/share/1CbF4PYstc"
+                    target="_blank"
+                    aria-label="briwill facebook page"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#1e293b"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="socials-icon"
+                    >
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path
+                        d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3"
+                      />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://x.com/briwillhq?s=20"
+                    target="_blank"
+                    aria-label="briwill twitter page"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#1e293b"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="socials-icon"
+                    >
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path
+                        d="M22 4.01c-1 .49 -1.98 .689 -3 .99c-1.121 -1.265 -2.783 -1.335 -4.38 -.737s-2.643 2.06 -2.62 3.737v1c-3.245 .083 -6.135 -1.395 -8 -4c0 0 -4.182 7.433 4 11c-1.872 1.247 -3.739 2.088 -6 2c3.308 1.803 6.913 2.423 10.034 1.517c3.58 -1.04 6.522 -3.723 7.651 -7.742a13.84 13.84 0 0 0 .497 -3.753c0 -.249 1.51 -2.772 1.818 -4.013l0 .001"
+                      />
+                    </svg>
+                  </a>
+
+                  <a
+                    href="https://www.instagram.com/briwillhq?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                    target="_blank"
+                    aria-label="briwill instagram page"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#1e293b"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="socials-icon"
+                    >
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path
+                        d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4l0 -8"
+                      />
+                      <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+                      <path d="M16.5 7.5v.01" />
+                    </svg>
+                  </a>
+
+                  <a
+                    href="https://www.tiktok.com/@briwillhq?is_from_webapp=1&sender_device=pc"
+                    target="_blank"
+                    aria-label="briwill tiktok page"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#1e293b"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="socials-icon"
+                    >
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path
+                        d="M21 7.917v4.034a9.948 9.948 0 0 1 -5 -1.951v4.5a6.5 6.5 0 1 1 -8 -6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p class="footer-label">LEGAL</p>
+            <div class="footer-links">
+              <a href="/privacypolicy">Privacy Policy</a>
+              <a href="/termsofservice">Terms of Service</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="copyright">© 2025 BRIWILL LTD. All rights reserved.</div>
+      </div>
+    </footer>
+    <script>
+      const form = document.getElementById("findForm");
+      const input = document.getElementById("contact");
+      const errorBox = document.getElementById("findError");
+      const done = document.getElementById("done");
+
+      input.addEventListener("input", () => {
+        errorBox.hidden = true;
+        input.classList.remove("input-error");
+      });
+
+      function showError(text) {
+        errorBox.textContent = text;
+        errorBox.hidden = false;
+        input.classList.add("input-error");
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errorBox.hidden = true;
+        input.classList.remove("input-error");
+
+        const contact = input.value.trim();
+        if (!contact) {
+          showError("Enter the email or WhatsApp number you used to join.");
+          return;
+        }
+
+        const btn = form.querySelector("button[type='submit']");
+        btn.disabled = true;
+        btn.textContent = "Sending...";
+
+        try {
+          const res = await fetch("/api/find-link", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contact }),
+          });
+          const result = await res.json();
+
+          if (result.status === "success") {
+            form.hidden = true;
+            done.hidden = false;
+          } else {
+            showError(
+              result.message || "Something went wrong. Please try again.",
+            );
+          }
+        } catch (err) {
+          showError("Check your connection and try again.");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Send my link";
+        }
+      });
+    </script>
+  </body>
+</html>

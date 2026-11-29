@@ -625,3 +625,13 @@ footer h4 {
     grid-template-columns: 2fr 1fr 1fr;
   }
 }
+.find-link {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 14px;
+}
+.find-link a {
+  font-weight: 600;
+  color: #a16207;
+  text-decoration: underline;
+}

@@ -1,3 +1,4 @@
+import { getSiteUrl, makeDashboardToken } from "../lib/dashboard.js";
 import { Redis } from "@upstash/redis";
 import { Ratelimit } from "@upstash/ratelimit";
 import {
@@ -246,6 +247,8 @@ export default async function handler(req, res) {
       });
     }
 
+    let dashboardLink = null;
+
     // Save to our own database. Referred signups also get an email
     // confirmation link (never blocks the signup if something fails).
     if (!isContactForm) {
@@ -255,6 +258,13 @@ export default async function handler(req, res) {
         whatsapp: formattedWhatsapp,
         referrerId,
       });
+      if (saved) {
+        const dashToken = makeDashboardToken(
+          saved.id,
+          saved.dashboard_key_hash,
+        );
+        if (dashToken) dashboardLink = `${getSiteUrl()}/me?k=${dashToken}`;
+      }
       if (saved && referrerId) {
         const token = await createConfirmationToken(saved.id, "email");
         if (token) {
@@ -418,6 +428,17 @@ export default async function handler(req, res) {
 </body>
 </html>`;
 
+    const dashboardBlock = dashboardLink
+      ? `
+          <tr>
+            <td class="px" style="padding:8px 40px 28px 40px;">
+              <p style="margin:0 0 6px 0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;font-weight:700;color:#12306B;">Earn while you wait</p>
+              <p style="margin:0 0 14px 0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:24px;color:#4B5563;">Invite friends with your personal link and follow your referrals on your private dashboard. Keep this email, because the link is private to you.</p>
+              <a href="${dashboardLink}" style="display:inline-block;background:#12306B;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;line-height:46px;height:46px;padding:0 28px;border-radius:8px;text-decoration:none;">Open my dashboard</a>
+            </td>
+          </tr>`
+      : "";
+
     const waitlistReply = `<!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
@@ -506,6 +527,7 @@ export default async function handler(req, res) {
               <!--<![endif]-->
             </td>
           </tr>
+          ${dashboardBlock}
 
           <tr><td class="px" style="padding:0 40px;"><div style="height:1px;background:#E5E7EB;line-height:1px;font-size:1px;">&nbsp;</div></td></tr>
 

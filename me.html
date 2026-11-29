@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Your referrals – Briwill</title>
+    <link rel="stylesheet" href="styles/index.css" />
+    <link rel="icon" type="image/png" href="/image/briwilllogo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700&display=swap"
+    />
+    <style>
+      .dash {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: clamp(18px, 5vw, 36px);
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      }
+      .dash-loading,
+      .dash-message {
+        padding: 40px 0;
+        text-align: center;
+        color: #64748b;
+      }
+      .dash-eyebrow {
+        margin: 0 0 4px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        color: #a16207;
+      }
+      .dash-hello {
+        margin: 0 0 18px;
+        font-size: clamp(24px, 6vw, 30px);
+        line-height: 1.2;
+      }
+      .banner {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        margin: 0 0 16px;
+        padding: 14px 16px;
+        background: #fef3c7;
+        border-radius: 10px;
+        color: #92400e;
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      .banner strong {
+        display: block;
+      }
+      .banner-icon {
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+      .panel {
+        margin: 0 0 16px;
+        padding: 16px;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+      }
+      .panel-label {
+        margin: 0 0 8px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #475569;
+      }
+      .link-box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 14px;
+        background: #f1f5f9;
+        border-radius: 8px;
+      }
+      .link-box span {
+        flex: 1;
+        min-width: 0;
+        font-size: 14px;
+        color: #334155;
+        overflow-wrap: anywhere;
+      }
+      .icon-btn {
+        flex-shrink: 0;
+        padding: 6px;
+        background: none;
+        border: none;
+        border-radius: 6px;
+        color: #a16207;
+        cursor: pointer;
+      }
+      .share-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 12px;
+        text-decoration: none;
+      }
+      .fine {
+        margin: 10px 0 0;
+        text-align: center;
+        font-size: 12.5px;
+        color: #94a3b8;
+      }
+      .progress-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 4px 12px;
+      }
+      .progress-count {
+        font-size: 26px;
+        font-weight: 700;
+        color: #1e293b;
+      }
+      .progress-amount {
+        font-size: clamp(15px, 4vw, 18px);
+        font-weight: 700;
+        color: #a16207;
+      }
+      .bar {
+        height: 8px;
+        margin: 12px 0 10px;
+        background: #e2e8f0;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: #f59e0b;
+        border-radius: 999px;
+      }
+      .progress-meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12.5px;
+        color: #64748b;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        margin: 0 0 20px;
+      }
+      .stat {
+        padding: 12px 14px;
+        background: #f1f5f9;
+        border-radius: 10px;
+      }
+      .stat small {
+        display: block;
+        font-size: 12.5px;
+        color: #64748b;
+      }
+      .stat strong {
+        font-size: 22px;
+        color: #1e293b;
+      }
+      .section-title {
+        margin: 0 0 10px;
+        font-size: 16px;
+      }
+      .ref-list {
+        margin: 0 0 16px;
+        padding: 0;
+        list-style: none;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .ref-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        border-top: 1px solid #f1f5f9;
+      }
+      .ref-row:first-child {
+        border-top: none;
+      }
+      .avatar {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: #e2e8f0;
+        font-size: 13px;
+        font-weight: 700;
+        color: #334155;
+      }
+      .ref-name {
+        flex: 1;
+        min-width: 0;
+      }
+      .ref-name strong {
+        display: block;
+        font-size: 14px;
+        color: #1e293b;
+      }
+      .ref-name small {
+        font-size: 12.5px;
+        color: #94a3b8;
+      }
+      .chip {
+        flex-shrink: 0;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .chip-approved {
+        background: #dcfce7;
+        color: #166534;
+      }
+      .chip-pending {
+        background: #fef3c7;
+        color: #92400e;
+      }
+      .chip-confirmed {
+        background: #dbeafe;
+        color: #1e40af;
+      }
+      .chip-not_counted {
+        background: #f1f5f9;
+        color: #64748b;
+      }
+      .empty {
+        padding: 22px 14px;
+        text-align: center;
+        font-size: 14px;
+        color: #64748b;
+      }
+      .pool-top,
+      .payout-next {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 14px;
+        color: #475569;
+      }
+      .pool-top strong,
+      .payout-next strong {
+        color: #1e293b;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 24px;
+        z-index: 50;
+        max-width: calc(100% - 32px);
+        padding: 10px 16px;
+        transform: translateX(-50%);
+        background: #0f172a;
+        color: #fff;
+        border-radius: 8px;
+        font-size: 14px;
+      }
+      .toast[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1 class="briwilllogo">Briwill</h1>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="form-section">
+        <div class="container">
+          <div class="dash" id="dash">
+            <p class="dash-loading">Loading your dashboard...</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h4>BRIWILL LTD</h4>
+            <p style="margin-bottom: 2px">Connecting Buyers to Possibilities</p>
+            <p>Building trust in e-commerce</p>
+          </div>
+
+          <div>
+            <p class="footer-label" id="contact">CONTACT</p>
+            <div class="footer-links">
+              <a href="mailto:hello@briwill.co">Hello@briwill.co</a>
+              <div>
+                <div class="socials">
+                  <a
+                    href="https://www.facebook.com/share/1CbF4PYstc"
+                    target="_blank"
+                    aria-label="briwill facebook page"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#1e293b"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="socials-icon"
+                    >
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path
+                        d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3"
+                      />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://x.com/briwillhq?s=20"
+                    target="_blank"
+                    aria-label="briwill twitter page"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#1e293b"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="socials-icon"
+                    >
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path
+                        d="M22 4.01c-1 .49 -1.98 .689 -3 .99c-1.121 -1.265 -2.783 -1.335 -4.38 -.737s-2.643 2.06 -2.62 3.737v1c-3.245 .083 -6.135 -1.395 -8 -4c0 0 -4.182 7.433 4 11c-1.872 1.247 -3.739 2.088 -6 2c3.308 1.803 6.913 2.423 10.034 1.517c3.58 -1.04 6.522 -3.723 7.651 -7.742a13.84 13.84 0 0 0 .497 -3.753c0 -.249 1.51 -2.772 1.818 -4.013l0 .001"
+                      />
+                    </svg>
+                  </a>
+
+                  <a
+                    href="https://www.instagram.com/briwillhq?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                    target="_blank"
+                    aria-label="briwill instagram page"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#1e293b"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="socials-icon"
+                    >
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path
+                        d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4l0 -8"
+                      />
+                      <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+                      <path d="M16.5 7.5v.01" />
+                    </svg>
+                  </a>
+
+                  <a
+                    href="https://www.tiktok.com/@briwillhq?is_from_webapp=1&sender_device=pc"
+                    target="_blank"
+                    aria-label="briwill tiktok page"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#1e293b"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="socials-icon"
+                    >
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path
+                        d="M21 7.917v4.034a9.948 9.948 0 0 1 -5 -1.951v4.5a6.5 6.5 0 1 1 -8 -6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p class="footer-label">LEGAL</p>
+            <div class="footer-links">
+              <a href="/privacypolicy">Privacy Policy</a>
+              <a href="/termsofservice">Terms of Service</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="copyright">© 2025 BRIWILL LTD. All rights reserved.</div>
+      </div>
+    </footer>
+
+    <script>
+      const dash = document.getElementById("dash");
+      const toastBox = document.getElementById("toast");
+      const key = new URLSearchParams(window.location.search).get("k") || "";
+
+      const SVG =
+        'width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+      const ICONS = {
+        copy: `<svg ${SVG}><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+        phone: `<svg ${SVG}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+        alert: `<svg ${SVG}><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+      };
+
+      // Small helper: build an element. Text is always inserted as plain text.
+      function h(tag, className, text) {
+        const el = document.createElement(tag);
+        if (className) el.className = className;
+        if (text !== undefined) el.textContent = text;
+        return el;
+      }
+
+      function naira(n) {
+        return "₦" + Number(n).toLocaleString("en-NG");
+      }
+
+      let toastTimer;
+      function toast(message) {
+        toastBox.textContent = message;
+        toastBox.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBox.hidden = true;
+        }, 2200);
+      }
+
+      function banner(title, text) {
+        const box = h("div", "banner");
+        const icon = h("span", "banner-icon");
+        icon.innerHTML = ICONS.alert;
+        const body = h("div");
+        body.append(h("strong", "", title), h("span", "", text));
+        box.append(icon, body);
+        return box;
+      }
+
+      async function copyLink(link, textEl) {
+        try {
+          await navigator.clipboard.writeText(link);
+          toast("Link copied");
+        } catch (err) {
+          const range = document.createRange();
+          range.selectNodeContents(textEl);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          toast("Link selected. Press and hold to copy.");
+        }
+      }
+
+      function formatDate(value) {
+        return new Date(value).toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "short",
+          timeZone: "Africa/Lagos",
+        });
+      }
+
+      function formatSaturday(isoDate) {
+        return new Date(`${isoDate}T12:00:00+01:00`).toLocaleDateString(
+          "en-GB",
+          {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            timeZone: "Africa/Lagos",
+          },
+        );
+      }
+
+      const STATUS_TEXT = {
+        approved: "Approved",
+        pending: "Pending",
+        confirmed: "Confirmed",
+        not_counted: "Not counted",
+      };
+
+      function render(d) {
+        dash.replaceChildren();
+        const { counts, rules, pool } = d;
+
+        dash.append(
+          h("p", "dash-eyebrow", "WELCOME BACK"),
+          h("h2", "dash-hello", `Hi, ${d.firstName}`),
+        );
+
+        // Notices
+        if (!pool.isOpen) {
+          dash.append(
+            banner(
+              "Referral rewards are closed",
+              d.unlocked
+                ? "Referrals approved before closing are still counted."
+                : "New referrals no longer earn rewards.",
+            ),
+          );
+        } else if (pool.credited / pool.limit > 0.8) {
+          dash.append(
+            banner(
+              "The reward pool is over 80% claimed.",
+              "Encourage friends to confirm soon.",
+            ),
+          );
+        }
+
+        // Referral link
+        const linkPanel = h("div", "panel");
+        linkPanel.append(h("p", "panel-label", "Your referral link"));
+        const box = h("div", "link-box");
+        const linkText = h("span", "", d.referralLink);
+        const copyBtn = h("button", "icon-btn");
+        copyBtn.type = "button";
+        copyBtn.setAttribute("aria-label", "Copy link");
+        copyBtn.innerHTML = ICONS.copy;
+        copyBtn.addEventListener("click", () =>
+          copyLink(d.referralLink, linkText),
+        );
+        box.append(linkText, copyBtn);
+
+        const share = h("a", "btn-submit share-btn");
+        share.href = `https://wa.me/?text=${encodeURIComponent(
+          `Join the Briwill waitlist with my invite link: ${d.referralLink}`,
+        )}`;
+        share.target = "_blank";
+        share.rel = "noopener";
+        const shareIcon = h("span");
+        shareIcon.innerHTML = ICONS.phone;
+        share.append(shareIcon, h("span", "", "Share on WhatsApp"));
+
+        linkPanel.append(
+          box,
+          share,
+          h("p", "fine", `Code: ${d.code} · Single-level rewards only`),
+        );
+
+        // Progress toward the payout
+        const target = d.unlocked ? rules.perPersonCap : rules.minToUnlock;
+        const pct = Math.min(100, Math.round((counts.approved / target) * 100));
+        const remaining = Math.max(0, rules.minToUnlock - counts.approved);
+
+        const progress = h("div", "panel");
+        const top = h("div", "progress-top");
+        const left = h("div");
+        left.append(
+          h("p", "panel-label", "Approved referrals"),
+          h("span", "progress-count", `${counts.approved} / ${target}`),
+        );
+        top.append(
+          left,
+          h(
+            "span",
+            "progress-amount",
+            d.unlocked
+              ? naira(d.earnedNaira)
+              : `${naira(rules.rewardNaira * rules.minToUnlock)} unlocks at ${rules.minToUnlock}`,
+          ),
+        );
+        const bar = h("div", "bar");
+        const fill = h("i");
+        fill.style.width = `${pct}%`;
+        bar.append(fill);
+        const meta = h("div", "progress-meta");
+        meta.append(
+          h(
+            "span",
+            "",
+            d.unlocked
+              ? "You’ve unlocked your payout."
+              : `${remaining} more approved referral${remaining === 1 ? "" : "s"} to unlock your payout`,
+          ),
+          h("span", "", `Max ${rules.perPersonCap} referrals`),
+        );
+        progress.append(top, bar, meta);
+
+        // Counts
+        const stats = h("div", "stats");
+        [
+          ["Pending", counts.pending],
+          ["Confirmed", counts.confirmed],
+          ["Approved", counts.approved],
+        ].forEach(([label, value]) => {
+          const stat = h("div", "stat");
+          stat.append(h("small", "", label), h("strong", "", String(value)));
+          stats.append(stat);
+        });
+
+        // Recent referrals
+        const list = h("ul", "ref-list");
+        if (d.recent.length === 0) {
+          list.append(
+            h(
+              "li",
+              "empty",
+              "No referrals yet. Share your link to get started.",
+            ),
+          );
+        } else {
+          d.recent.forEach((r) => {
+            const row = h("li", "ref-row");
+            const name = h("div", "ref-name");
+            name.append(
+              h("strong", "", r.name),
+              h("small", "", formatDate(r.createdAt)),
+            );
+            row.append(
+              h("span", "avatar", r.name.charAt(0).toUpperCase()),
+              name,
+              h("span", `chip chip-${r.status}`, STATUS_TEXT[r.status] || ""),
+            );
+            list.append(row);
+          });
+        }
+
+        // Pool and next payout
+        const poolPanel = h("div", "panel");
+        const poolTop = h("div", "pool-top");
+        poolTop.append(
+          h("span", "", "Overall reward pool"),
+          h("strong", "", `${pool.credited} / ${pool.limit} claimed`),
+        );
+        const poolBar = h("div", "bar");
+        const poolFill = h("i");
+        poolFill.style.width = `${Math.min(100, Math.round((pool.credited / pool.limit) * 100))}%`;
+        poolBar.append(poolFill);
+        poolPanel.append(
+          poolTop,
+          poolBar,
+          h(
+            "p",
+            "fine",
+            `${Math.max(0, pool.limit - pool.credited)} rewarded referrals remaining`,
+          ),
+        );
+
+        const payoutPanel = h("div", "panel payout-next");
+        payoutPanel.append(
+          h("span", "", "Next payout"),
+          h("strong", "", formatSaturday(d.nextPayoutDate)),
+        );
+
+        dash.append(
+          linkPanel,
+          progress,
+          stats,
+          h("h3", "section-title", "Recent referrals"),
+          list,
+          poolPanel,
+          payoutPanel,
+        );
+      }
+
+      function showMessage(title, text, canRetry) {
+        dash.replaceChildren();
+        const box = h("div", "dash-message");
+        box.append(h("h2", "dash-hello", title), h("p", "", text));
+        if (canRetry) {
+          const retry = h("button", "btn-submit", "Try again");
+          retry.type = "button";
+          retry.style.marginTop = "18px";
+          retry.addEventListener("click", load);
+          box.append(retry);
+        }
+        dash.append(box);
+      }
+
+      async function load() {
+        dash.replaceChildren(
+          h("p", "dash-loading", "Loading your dashboard..."),
+        );
+        if (!key) {
+          showMessage(
+            "This link isn’t valid",
+            "Open the link from your welcome email again.",
+          );
+          return;
+        }
+        try {
+          const res = await fetch(`/api/me?k=${encodeURIComponent(key)}`);
+          const data = await res.json();
+          if (data.status === "success") {
+            render(data);
+          } else if (res.status === 404) {
+            showMessage(
+              "This link isn’t valid",
+              "Open the link from your welcome email again.",
+            );
+          } else {
+            showMessage(
+              "We couldn’t load your dashboard",
+              data.message || "Please try again.",
+              true,
+            );
+          }
+        } catch (err) {
+          showMessage(
+            "We couldn’t load your dashboard",
+            "Check your connection and try again.",
+            true,
+          );
+        }
+      }
+
+      load();
+    </script>
+  </body>
+</html>

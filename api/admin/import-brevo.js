@@ -105,7 +105,7 @@ export default async function handler(req, res) {
       fromBrevo: contacts.length,
       unsubscribed: 0,
       noEmail: 0,
-      missingOrBadWhatsapp: 0,
+      importedWithoutWhatsapp: 0,
       duplicatesInList: 0,
       alreadyInDatabase: 0,
     };
@@ -131,17 +131,17 @@ export default async function handler(req, res) {
         continue;
       }
       const attrs = c.attributes || {};
-      const whatsapp = normalizeWhatsApp(attrs.WHATSAPP);
+      let whatsapp = normalizeWhatsApp(attrs.WHATSAPP);
       if (!/^\+234[789][01][0-9]{8}$/.test(whatsapp)) {
-        stats.missingOrBadWhatsapp++;
-        continue;
-      }
-      if (seenNumbers.has(whatsapp)) {
+        // Early members: import them anyway, without a number
+        stats.importedWithoutWhatsapp++;
+        whatsapp = null;
+      } else if (seenNumbers.has(whatsapp)) {
         stats.duplicatesInList++;
         continue;
       }
       seenEmails.add(email);
-      seenNumbers.add(whatsapp);
+      if (whatsapp) seenNumbers.add(whatsapp);
       candidates.push({
         email,
         whatsapp,
@@ -158,7 +158,10 @@ export default async function handler(req, res) {
     const haveNumber = new Set(existing.map((r) => r.whatsapp).filter(Boolean));
 
     const todo = candidates.filter((c) => {
-      if (haveEmail.has(c.email) || haveNumber.has(c.whatsapp)) {
+      if (
+        haveEmail.has(c.email) ||
+        (c.whatsapp && haveNumber.has(c.whatsapp))
+      ) {
         stats.alreadyInDatabase++;
         return false;
       }

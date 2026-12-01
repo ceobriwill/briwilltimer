@@ -47,6 +47,53 @@ function normalizeWhatsApp(number) {
   return `+234${digits}`;
 }
 
+// Sends the WhatsApp "confirm your number" message to a referred signup.
+// Never throws: a signup must not fail because of WhatsApp.
+async function sendWhatsAppConfirm(signupId, name, whatsapp) {
+  if (!whatsapp) return;
+  const token = await createConfirmationToken(signupId, "whatsapp");
+  if (!token) return;
+  try {
+    const response = await fetch(
+      `https://graph.facebook.com/v26.0/${process.env.WHATSAPP_PHONE_NUMBER_ID}/messages`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${process.env.WHATSAPP_TOKEN}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          messaging_product: "whatsapp",
+          to: whatsapp.replace("+", ""),
+          type: "template",
+          template: {
+            name: "referral_confirm",
+            language: { code: "en" },
+            components: [
+              {
+                type: "body",
+                parameters: [
+                  { type: "text", parameter_name: "customer_name", text: name },
+                ],
+              },
+              {
+                type: "button",
+                sub_type: "url",
+                index: "0",
+                parameters: [{ type: "text", text: token }],
+              },
+            ],
+          },
+        }),
+      },
+    );
+    const result = await response.text();
+    console.log("WhatsApp confirm response:", response.status, result);
+  } catch (err) {
+    console.error("WhatsApp confirm exception:", err);
+  }
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ message: "Method not allowed" });
@@ -267,6 +314,7 @@ export default async function handler(req, res) {
       }
       if (saved && referrerId) {
         const token = await createConfirmationToken(saved.id, "email");
+        await sendWhatsAppConfirm(saved.id, name, formattedWhatsapp);
         if (token) {
           const siteUrl =
             process.env.VERCEL_ENV === "production"
@@ -644,7 +692,7 @@ export default async function handler(req, res) {
     }
 
     // 3️⃣ Send WhatsApp confirmation (waitlist signups only, not contact form)
-    if (!isContactForm && formattedWhatsapp) {
+    if (!isContactForm && formattedWhatsapp && !referrerId) {
       try {
         const whatsappResponse = await fetch(
           `https://graph.facebook.com/v26.0/${process.env.WHATSAPP_PHONE_NUMBER_ID}/messages`,

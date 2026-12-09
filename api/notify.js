@@ -648,7 +648,7 @@ export default async function handler(req, res) {
     }
 
     // 2b️⃣ Notify the Briwill team of new contact-form messages.
-    // Reply-To is the customer, so hitting Reply goes straight to them.
+    // Reply-To is the customer, so hitting Reply goes straight to them..
     if (isContactForm) {
       try {
         const teamResponse = await fetch(
